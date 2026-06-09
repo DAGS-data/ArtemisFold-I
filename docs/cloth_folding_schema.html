@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Clothes Folding Robot — Prototype Schema</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117;color:#c9d1d9;font-family:'JetBrains Mono',monospace;padding:24px;min-height:100vh}
+h1{font-size:1.4em;color:#58a6ff;margin-bottom:4px}
+h1 span{color:#484f58;font-size:.7em;margin-left:8px}
+h2{font-size:1em;color:#8b949e;margin:20px 0 10px}
+.diagram{border:1px solid #21262d;border-radius:10px;background:#0d1117;padding:16px;margin:16px 0;overflow-x:auto}
+svg text.label{fill:#c9d1d9;font-family:'JetBrains Mono',monospace;font-size:10px}
+svg text.title{fill:#58a6ff;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+svg text.dim{fill:#8b949e;font-family:'JetBrains Mono',monospace;font-size:8px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:16px 0}
+.card{background:#161b22;border:1px solid #21262d;border-radius:8px;padding:16px}
+.card h3{font-size:.8em;color:#58a6ff;margin-bottom:8px}
+.card ul{list-style:none;font-size:.75em;color:#8b949e;line-height:1.8}
+.card .label{color:#c9d1d9;font-weight:700}
+</style>
+</head>
+<body>
+
+<h1>Baby Clothes Folding Robot <span>Prototype Schema v1</span></h1>
+
+<!-- ── ISOMETRIC VIEW ── -->
+<div class="diagram">
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#161b22" stroke-width="0.5"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+  <rect width="900" height="620" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="20" y="24" class="title" font-size="13">ISOMETRIC VIEW — Baby Clothes Folding Robot</text>
+
+  <!-- === FRAME === -->
+  <!-- Back-left leg -->
+  <rect x="120" y="380" width="8" height="180" rx="2" fill="#30363d"/>
+  <!-- Back-right leg -->
+  <rect x="420" y="380" width="8" height="180" rx="2" fill="#30363d"/>
+  <!-- Front-left leg -->
+  <rect x="140" y="395" width="8" height="165" rx="2" fill="#484f58"/>
+  <!-- Front-right leg -->
+  <rect x="440" y="395" width="8" height="165" rx="2" fill="#484f58"/>
+
+  <!-- Cross braces back -->
+  <rect x="120" y="440" width="308" height="5" rx="2" fill="#21262d"/>
+  <!-- Cross braces front -->
+  <rect x="140" y="455" width="308" height="5" rx="2" fill="#30363d"/>
+
+  <!-- Frame top rails -->
+  <rect x="120" y="378" width="308" height="7" rx="2" fill="#484f58" opacity="0.7"/>
+  <rect x="110" y="395" width="348" height="6" rx="2" fill="#30363d"/>
+
+  <!-- === FLAT SURFACE (FOLDING BOARD) === -->
+  <!-- Board surface - isometric parallelogram -->
+  <polygon points="100,385 470,385 520,340 150,340" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+
+  <!-- Board panels (fold lines) -->
+  <line x1="220" y1="356" x2="220" y2="401" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="400" y1="356" x2="400" y2="401" stroke="#30363d" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Board labels -->
+  <text x="140" y="370" class="label" font-size="8" fill="#d2a8ff">LEFT FLAP</text>
+  <text x="270" y="370" class="label" font-size="8" fill="#7ee787">CENTER</text>
+  <text x="420" y="370" class="label" font-size="8" fill="#d2a8ff">RIGHT FLAP</text>
+
+  <!-- Non-slip mat -->
+  <polygon points="220,356 400,356 430,330 250,330" fill="#1a2332" stroke="#30363d" stroke-width="0.5" opacity="0.8"/>
+  <text x="295" y="345" class="label" font-size="7" fill="#30363d">NON-SLIP MAT</text>
+
+  <!-- === SERVO MOUNTS === -->
+  <!-- Left flap servo -->
+  <rect x="50" y="365" width="28" height="18" rx="3" fill="#f85149" opacity="0.6" stroke="#f85149" stroke-width="1"/>
+  <text x="54" y="377" class="label" font-size="6" fill="#fff">SERVO 1</text>
+  <!-- Servo linkage to left flap -->
+  <line x1="78" y1="374" x2="180" y2="374" stroke="#f85149" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Right flap servo -->
+  <rect x="530" y="365" width="28" height="18" rx="3" fill="#f85149" opacity="0.6" stroke="#f85149" stroke-width="1"/>
+  <text x="534" y="377" class="label" font-size="6" fill="#fff">SERVO 2</text>
+  <line x1="530" y1="374" x2="460" y2="374" stroke="#f85149" stroke-width="1" stroke-dasharray="2,2"/>
+
+  <!-- Bottom flap servo -->
+  <rect x="270" y="460" width="28" height="18" rx="3" fill="#f85149" opacity="0.6" stroke="#f85149" stroke-width="1"/>
+  <text x="274" y="472" class="label" font-size="6" fill="#fff">SERVO 3</text>
+  <!-- Linkage to center -->
+  <ellipse cx="310" cy="469" rx="4" ry="3" fill="none" stroke="#f85149" stroke-width="0.8" stroke-dasharray="1,1"/>
+
+  <!-- === GRIPPER RAILS (XY SYSTEM) === -->
+  <!-- X-axis rail -->
+  <rect x="80" y="130" width="420" height="8" rx="3" fill="#30363d" stroke="#58a6ff" stroke-width="1"/>
+  <text x="240" y="125" class="label" font-size="8" fill="#58a6ff">X-AXIS RAIL (300mm linear)</text>
+
+  <!-- X-axis carriage -->
+  <rect x="260" y="126" width="40" height="16" rx="3" fill="#58a6ff" opacity="0.4" stroke="#58a6ff" stroke-width="1"/>
+  <text x="265" y="137" class="label" font-size="6" fill="#fff">CARRIAGE X</text>
+
+  <!-- Belt -->
+  <rect x="90" y="140" width="380" height="2" fill="#1e3a5f" opacity="0.5"/>
+  <!-- Pulleys -->
+  <circle cx="95" cy="141" r="5" fill="#30363d" stroke="#58a6ff" stroke-width="0.8"/>
+  <circle cx="495" cy="141" r="5" fill="#30363d" stroke="#58a6ff" stroke-width="0.8"/>
+  <!-- Stepper X -->
+  <rect x="500" y="126" width="24" height="14" rx="2" fill="#d29922" opacity="0.5" stroke="#d29922" stroke-width="0.8"/>
+  <text x="504" y="136" class="label" font-size="6" fill="#fff">NEMA</text>
+
+  <!-- Y-axis rail (vertical down from X carriage) -->
+  <rect x="277" y="145" width="6" height="200" rx="3" fill="#30363d" stroke="#7ee787" stroke-width="0.8"/>
+  <text x="245" y="250" class="label" font-size="8" fill="#7ee787" transform="rotate(-90,245,250)">Y-AXIS RAIL (250mm)</text>
+
+  <!-- Y-axis carriage -->
+  <rect x="272" y="200" width="16" height="30" rx="3" fill="#7ee787" opacity="0.3" stroke="#7ee787" stroke-width="0.8"/>
+  <text x="250" y="218" class="label" font-size="6" fill="#7ee787">CARRIAGE Y</text>
+
+  <!-- === GRIPPERS === -->
+  <!-- Gripper L -->
+  <line x1="285" y1="215" x2="320" y2="260" stroke="#79c0ff" stroke-width="2"/>
+  <circle cx="320" cy="262" r="6" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/>
+  <text x="328" y="266" class="label" font-size="7" fill="#79c0ff">GRIP L</text>
+
+  <!-- Gripper R -->
+  <line x1="305" y1="215" x2="360" y2="240" stroke="#ff7b72" stroke-width="2"/>
+  <circle cx="360" cy="242" r="6" fill="#161b22" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="368" y="246" class="label" font-size="7" fill="#ff7b72">GRIP R</text>
+
+  <!-- Stepper Z (lift) -->
+  <rect x="275" y="180" width="10" height="18" rx="2" fill="#d29922" opacity="0.5" stroke="#d29922" stroke-width="0.6"/>
+  <text x="250" y="192" class="label" font-size="5" fill="#d29922">Z STEP</text>
+
+  <!-- === CAMERA MOUNT === -->
+  <!-- Camera arm extending from back -->
+  <rect x="160" y="60" width="6" height="280" rx="3" fill="#30363d"/>
+  <!-- Horizontal camera arm -->
+  <rect x="160" y="58" width="200" height="5" rx="2" fill="#30363d"/>
+  <!-- Camera -->
+  <rect x="330" y="48" width="22" height="16" rx="3" fill="#a78bfa" opacity="0.4" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="335" y="59" class="label" font-size="6" fill="#fff">CAM</text>
+  <!-- Camera FOV -->
+  <line x1="341" y1="64" x2="220" y2="340" stroke="#a78bfa" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <line x1="341" y1="64" x2="400" y2="340" stroke="#a78bfa" stroke-width="0.5" stroke-dasharray="3,3"/>
+  <!-- Camera label -->
+  <text x="355" y="45" class="label" font-size="7" fill="#a78bfa">Pi CAM v3</text>
+
+  <!-- === GARMENT (on board) === -->
+  <polygon points="250,350 380,350 400,325 280,325" fill="#3fb950" opacity="0.15" stroke="#3fb950" stroke-width="0.8" stroke-dasharray="4,2"/>
+  <text x="300" y="340" class="label" font-size="8" fill="#3fb950">BABY ONESIE</text>
+
+  <!-- === CONTROLLER BOX === -->
+  <rect x="560" y="450" width="80" height="50" rx="5" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="570" y="470" class="label" font-size="7" fill="#58a6ff">UNO Q</text>
+  <text x="568" y="482" class="label" font-size="6" fill="#8b949e">QCM2290 + STM32</text>
+  <!-- Wires -->
+  <line x1="560" y1="465" x2="530" y2="374" stroke="#484f58" stroke-width="0.8"/>
+  <line x1="560" y1="475" x2="340" y2="228" stroke="#484f58" stroke-width="0.8"/>
+  <line x1="560" y1="485" x2="340" y2="60" stroke="#484f58" stroke-width="0.8"/>
+
+  <!-- === LEGEND === -->
+  <rect x="560" y="20" width="320" height="200" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="575" y="40" class="title" font-size="10">LEGEND</text>
+  <rect x="575" y="48" width="10" height="10" rx="2" fill="#58a6ff" opacity="0.4"/>
+  <text x="592" y="57" class="label" font-size="8" fill="#8b949e">Rails / Movement System</text>
+  <rect x="575" y="66" width="10" height="10" rx="2" fill="#f85149" opacity="0.6"/>
+  <text x="592" y="75" class="label" font-size="8" fill="#8b949e">Servo Motors (Flaps)</text>
+  <rect x="575" y="84" width="10" height="10" rx="2" fill="#d29922" opacity="0.5"/>
+  <text x="592" y="93" class="label" font-size="8" fill="#8b949e">Stepper Motors (Grippers)</text>
+  <rect x="575" y="102" width="10" height="10" rx="2" fill="#a78bfa" opacity="0.4"/>
+  <text x="592" y="111" class="label" font-size="8" fill="#8b949e">Camera Module</text>
+  <rect x="575" y="120" width="10" height="10" rx="2" fill="#3fb950" opacity="0.15"/>
+  <text x="592" y="129" class="label" font-size="8" fill="#8b949e">Garment on Board</text>
+  <rect x="575" y="138" width="10" height="10" rx="2" fill="#161b22" stroke="#58a6ff" stroke-width="1"/>
+  <text x="592" y="147" class="label" font-size="8" fill="#8b949e">Controller (UNO Q)</text>
+
+  <!-- Labels for major parts -->
+  <text x="80" y="110" class="title" font-size="9" fill="#79c0ff">GRIPPER SYSTEM</text>
+  <text x="80" y="335" class="title" font-size="9" fill="#d2a8ff">FOLD MODULE</text>
+  <text x="80" y="295" class="title" font-size="9" fill="#a78bfa">CAMERA</text>
+</svg>
+</div>
+
+<!-- ── TOP VIEW ── -->
+<div class="diagram">
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="url(#grid)"/>
+  <text x="20" y="22" class="title" font-size="11">TOP VIEW — Component Layout</text>
+
+  <!-- Frame outline -->
+  <rect x="50" y="40" width="320" height="280" rx="4" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <text x="55" y="55" class="dim">50cm</text>
+  <text x="195" y="35" class="dim">32cm</text>
+
+  <!-- Board surface -->
+  <rect x="60" y="50" width="300" height="260" rx="3" fill="#161b22" stroke="#58a6ff" stroke-width="1.2"/>
+
+  <!-- Fold panels -->
+  <!-- Center panel -->
+  <rect x="110" y="100" width="200" height="160" rx="2" fill="#1a2332" stroke="#30363d" stroke-width="0.8"/>
+  <text x="170" y="185" class="label" font-size="9" fill="#7ee787" text-anchor="middle">CENTER PANEL</text>
+  <text x="170" y="200" class="dim" text-anchor="middle">(fixed, 20x16cm)</text>
+
+  <!-- Left flap -->
+  <rect x="60" y="100" width="50" height="160" rx="2" fill="#d2a8ff" opacity="0.15" stroke="#d2a8ff" stroke-width="0.8" stroke-dasharray="4,2"/>
+  <text x="85" y="185" class="label" font-size="7" fill="#d2a8ff" text-anchor="middle">LEFT</text>
+  <text x="85" y="197" class="dim" text-anchor="middle">5cm</text>
+
+  <!-- Right flap -->
+  <rect x="310" y="100" width="50" height="160" rx="2" fill="#d2a8ff" opacity="0.15" stroke="#d2a8ff" stroke-width="0.8" stroke-dasharray="4,2"/>
+  <text x="335" y="185" class="label" font-size="7" fill="#d2a8ff" text-anchor="middle">RIGHT</text>
+  <text x="335" y="197" class="dim" text-anchor="middle">5cm</text>
+
+  <!-- Bottom flap -->
+  <rect x="110" y="260" width="200" height="50" rx="2" fill="#d2a8ff" opacity="0.15" stroke="#d2a8ff" stroke-width="0.8" stroke-dasharray="4,2"/>
+  <text x="210" y="290" class="label" font-size="7" fill="#d2a8ff" text-anchor="middle">BOTTOM FLAP</text>
+
+  <!-- Servo positions -->
+  <!-- Left servo -->
+  <rect x="55" y="170" width="8" height="16" rx="2" fill="#f85149" stroke="#f85149" stroke-width="0.8"/>
+  <text x="45" y="183" class="dim" text-anchor="end">S1</text>
+  <!-- Right servo -->
+  <rect x="357" y="170" width="8" height="16" rx="2" fill="#f85149" stroke="#f85149" stroke-width="0.8"/>
+  <text x="370" y="183" class="dim">S2</text>
+  <!-- Bottom servo -->
+  <rect x="200" y="270" width="16" height="6" rx="2" fill="#f85149" stroke="#f85149" stroke-width="0.8"/>
+  <text x="210" y="298" class="dim" text-anchor="middle">S3</text>
+
+  <!-- X-axis rails -->
+  <rect x="40" y="75" width="340" height="4" rx="2" fill="#30363d" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="210" y="72" class="dim" text-anchor="middle">X-AXIS LINEAR RAIL</text>
+  <!-- Rail supports -->
+  <rect x="40" y="290" width="340" height="4" rx="2" fill="#30363d" stroke="#58a6ff" stroke-width="0.8"/>
+
+  <!-- X carriage -->
+  <rect x="185" y="71" width="50" height="12" rx="3" fill="#58a6ff" opacity="0.3" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="210" y="80" class="label" font-size="6" fill="#fff" text-anchor="middle">X</text>
+
+  <!-- Y-axis rail -->
+  <rect x="207" y="85" width="6" height="205" rx="2" fill="#30363d" stroke="#7ee787" stroke-width="0.6"/>
+  <text x="225" y="195" class="dim">Y</text>
+
+  <!-- Gripper positions -->
+  <circle cx="195" cy="150" r="5" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/>
+  <text x="185" y="138" class="label" font-size="6" fill="#79c0ff">G1</text>
+  <circle cx="225" cy="180" r="5" fill="#161b22" stroke="#ff7b72" stroke-width="1.5"/>
+  <text x="232" y="188" class="label" font-size="6" fill="#ff7b72">G2</text>
+
+  <!-- Camera position -->
+  <circle cx="210" cy="120" r="8" fill="#161b22" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="210" y="123" class="label" font-size="5" fill="#a78bfa" text-anchor="middle">CAM</text>
+  <!-- Camera FOV -->
+  <circle cx="210" cy="180" r="100" fill="none" stroke="#a78bfa" stroke-width="0.4" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- Garment placement zone -->
+  <rect x="130" y="120" width="160" height="120" rx="4" fill="#3fb950" opacity="0.1" stroke="#3fb950" stroke-width="0.5" stroke-dasharray="3,2"/>
+  <text x="210" y="185" class="label" font-size="8" fill="#3fb950" text-anchor="middle">GARMENT ZONE</text>
+
+  <!-- Dimensions -->
+  <text x="58" y="50" class="dim">30cm</text>
+  <text x="190" y="42" class="dim">50cm</text>
+
+  <!-- Legend top view -->
+  <rect x="400" y="40" width="180" height="180" rx="6" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+  <text x="415" y="60" class="title" font-size="9">TOP VIEW LEGEND</text>
+  <rect x="415" y="68" width="8" height="8" rx="1" fill="#d2a8ff" opacity="0.3"/>
+  <text x="428" y="76" class="label" font-size="7" fill="#8b949e">Fold Flaps</text>
+  <rect x="415" y="86" width="8" height="8" rx="1" fill="#58a6ff" opacity="0.3"/>
+  <text x="428" y="94" class="label" font-size="7" fill="#8b949e">Linear Rails</text>
+  <rect x="415" y="104" width="8" height="8" rx="1" fill="#f85149"/>
+  <text x="428" y="112" class="label" font-size="7" fill="#8b949e">Servo Motors</text>
+  <circle cx="419" cy="128" r="4" fill="#161b22" stroke="#a78bfa" stroke-width="1"/>
+  <text x="428" y="131" class="label" font-size="7" fill="#8b949e">Camera</text>
+  <circle cx="419" cy="146" r="4" fill="#161b22" stroke="#79c0ff" stroke-width="1"/>
+  <text x="428" y="149" class="label" font-size="7" fill="#8b949e">Grippers</text>
+</svg>
+</div>
+
+<!-- ── SIDE VIEW ── -->
+<div class="diagram">
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="300" fill="url(#grid)"/>
+  <text x="20" y="22" class="title" font-size="11">SIDE VIEW — Vertical Stack</text>
+
+  <!-- Camera arm -->
+  <rect x="50" y="30" width="300" height="6" rx="3" fill="#30363d"/>
+  <text x="55" y="25" class="dim">camera arm (2020 extrusion)</text>
+
+  <!-- Camera -->
+  <rect x="170" y="18" width="18" height="14" rx="2" fill="#a78bfa" opacity="0.4" stroke="#a78bfa" stroke-width="1"/>
+  <text x="175" y="28" class="label" font-size="5" fill="#fff">CAM</text>
+
+  <!-- X-axis rail -->
+  <rect x="50" y="70" width="300" height="6" rx="3" fill="#30363d" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="55" y="65" class="dim">X-axis linear rail + belt</text>
+
+  <!-- Y-axis rail (vertical) -->
+  <rect x="185" y="76" width="6" height="140" rx="3" fill="#30363d" stroke="#7ee787" stroke-width="0.6"/>
+
+  <!-- Y carriage -->
+  <rect x="178" y="140" width="20" height="16" rx="3" fill="#7ee787" opacity="0.3" stroke="#7ee787" stroke-width="0.8"/>
+
+  <!-- Gripper arm (descending) -->
+  <line x1="188" y1="156" x2="155" y2="200" stroke="#79c0ff" stroke-width="2"/>
+  <circle cx="155" cy="205" r="5" fill="#161b22" stroke="#79c0ff" stroke-width="1.5"/>
+
+  <!-- Gripper Z motor -->
+  <rect x="190" y="130" width="12" height="8" rx="2" fill="#d29922" opacity="0.5" stroke="#d29922" stroke-width="0.6"/>
+
+  <!-- Board surface -->
+  <rect x="40" y="215" width="320" height="4" rx="2" fill="#58a6ff" stroke="#58a6ff" stroke-width="0.8"/>
+  <text x="45" y="213" class="dim">folding board surface</text>
+
+  <!-- Left flap (folded up) -->
+  <line x1="70" y1="217" x2="60" y2="170" stroke="#d2a8ff" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="30" y="190" class="dim" font-size="7" fill="#d2a8ff">flap</text>
+  <text x="30" y="200" class="dim" font-size="7" fill="#d2a8ff">folded up</text>
+
+  <!-- Right flap -->
+  <line x1="340" y1="217" x2="348" y2="170" stroke="#d2a8ff" stroke-width="1.5" stroke-dasharray="4,2"/>
+
+  <!-- Non-slip mat on board -->
+  <rect x="100" y="219" width="200" height="2" rx="1" fill="#1a2332"/>
+
+  <!-- Frame legs -->
+  <rect x="55" y="220" width="8" height="55" rx="2" fill="#30363d"/>
+  <rect x="337" y="220" width="8" height="55" rx="2" fill="#30363d"/>
+
+  <!-- UNO Q box -->
+  <rect x="380" y="230" width="60" height="35" rx="4" fill="#161b22" stroke="#58a6ff" stroke-width="1"/>
+  <text x="392" y="250" class="label" font-size="6" fill="#58a6ff">UNO Q</text>
+
+  <!-- Wire from controller to rails -->
+  <path d="M380,250 C360,250 350,200 350,76" fill="none" stroke="#484f58" stroke-width="0.6" stroke-dasharray="2,2"/>
+
+  <!-- Height markers -->
+  <line x1="360" y1="25" x2="370" y2="25" stroke="#8b949e" stroke-width="0.5"/>
+  <line x1="360" y1="215" x2="370" y2="215" stroke="#8b949e" stroke-width="0.5"/>
+  <line x1="365" y1="25" x2="365" y2="215" stroke="#8b949e" stroke-width="0.3" stroke-dasharray="2,2"/>
+  <text x="372" y="125" class="dim" font-size="7">~19cm</text>
+</svg>
+</div>
+
+<!-- ── INFO CARDS ── -->
+<div class="info">
+  <div class="card">
+    <h3>🟣 Fold Module</h3>
+    <ul>
+      <li><span class="label">Mechanism:</span> 3-panel flip-board (cardboard → acrylic)</li>
+      <li><span class="label">Actuators:</span> 3× SG90 micro servos</li>
+      <li><span class="label">Surface:</span> 30×20 cm, non-slip silicone mat</li>
+      <li><span class="label">Fold sequence:</span> Left → Right → Bottom (3 steps)</li>
+      <li><span class="label">Status:</span> Proven design — manual boards exist</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🔵 Arrange Module</h3>
+    <ul>
+      <li><span class="label">XY system:</span> 2× linear rails (MGN12, 300mm)</li>
+      <li><span class="label">Drive:</span> 2× NEMA 17 + GT2 belts (CoreXY optional)</li>
+      <li><span class="label">Grippers:</span> 2× alligator clips on 28BYJ-48 Z-axis</li>
+      <li><span class="label">Logic:</span> Random grasp → extend → CNN classify loop</li>
+      <li><span class="label">Arrange:</span> Anchor detection → Procrustes → place</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>🟢 Control & Vision</h3>
+    <ul>
+      <li><span class="label">Brain:</span> UNO Q (QCM2290 Linux + STM32U5 realtime)</li>
+      <li><span class="label">Camera:</span> Pi Camera v3, top-down, 30cm above board</li>
+      <li><span class="label">CNN:</span> MobileNetV3-Small (~2.5M params, 50ms inference)</li>
+      <li><span class="label">Classes:</span> T-shirt, pants, towel, sock, onesie</li>
+      <li><span class="label">Lighting:</span> White LED strip for consistent illumination</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>
