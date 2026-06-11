@@ -1,4 +1,4 @@
-# Lunokhod — Bill of Materials (Prototype v1)
+# ArtemisFold I — Bill of Materials (Prototype v3)
 
 ## Brain: Arduino UNO Q ✅ (already owned)
 

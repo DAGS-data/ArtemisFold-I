@@ -13,14 +13,16 @@ A robotic system for folding baby clothes using computer vision and mechanical m
 
 Dual-chip — QCM2290 (quad A53, Debian) runs the CNN classifier, STM32U5 (Cortex-M33) handles real-time motor/servo control.
 
-## Documents
+## 2. Architecture Diagrams
 
 | File | Description |
 |------|-------------|
-| [`docs/cloth_folding_prototype.pdf`](./docs/cloth_folding_prototype.pdf) | Mathematical model: state-space, affine warp, grasping heuristics, folding state machines |
-| [`docs/cloth_folding_schema.html`](./docs/cloth_folding_schema.html) | Interactive 3-view schematic of the prototype |
+| [`docs/architecture.html`](./docs/architecture.html) | Interactive system architecture diagram — data flow, compute, actuators, safety |
+| [`docs/cloth_folding_schema.html`](./docs/cloth_folding_schema.html) | 3-view mechanical schematic (isometric, top, side) |
 | [`specs/BOM.md`](./specs/BOM.md) | Full bill of materials ($3,824 MXN / ~$200 USD) |
 | [`specs/LISTA_DE_MATERIALES.md`](./specs/LISTA_DE_MATERIALES.md) | Printable shopping checklist |
+| [`docs/architecture.html`](./docs/architecture.html) | Interactive system architecture diagram |
+| [`docs/DESIGN.md`](./docs/DESIGN.md) | Complete design document — vision, grippers, folding, safety, control flow |
 
 ## Key Design Decisions
 
